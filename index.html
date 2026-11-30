@@ -5,178 +5,485 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Saul Dugan builds quantitative trading systems, AI-assisted research tools, and low-level software."
+      content="Saul Dugan is a manager of Aurum Equity Management, a proprietary trading company that makes markets on prediction exchanges, and writes up the research behind it."
     />
     <title>Saul Dugan</title>
-    <link rel="icon" type="image/svg+xml" href="/public/favicon.svg" />
-    <link rel="stylesheet" href="/styles.css?v=modern-20260605" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" href="/fonts/besley-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/home.css?v=ledger-20261130" />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <header class="site-header">
-      <nav class="nav" aria-label="Primary navigation">
-        <a class="brand" href="/">Saul Dugan</a>
-        <button class="menu-button" type="button" aria-expanded="false" data-menu-button>Menu</button>
-        <div class="nav-links" data-nav-links>
-          <a href="/" aria-current="page">Home</a>
-          <a href="/projects/">Projects</a>
-          <a href="/resume/">Resume</a>
-          <a href="/#contact">Contact</a>
-        </div>
-      </nav>
+
+    <header class="masthead">
+      <div class="sheet masthead-inner">
+        <a class="wordmark" href="#top">Saul Dugan</a>
+        <nav aria-label="Primary">
+          <a href="#work">Work</a>
+          <a href="#method">Method</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
     </header>
 
-    <main id="main">
-      <section class="container hero">
-        <div>
-          <p class="eyebrow">Quant systems / AI infrastructure / systems engineering</p>
-          <h1>Saul Dugan</h1>
-          <p class="headline">
-            I build quantitative trading systems, AI-assisted research tools, and low-level software.
-          </p>
-          <p class="subheadline">
-            Focused on futures trading infrastructure, backtesting, risk controls, Palantir Foundry workflows, and systems-level engineering.
-          </p>
-          <div class="actions">
-            <a class="button primary" href="#projects">View Projects</a>
-            <a class="button secondary" href="/resume/">View Resume</a>
-            <a class="button ghost" href="#contact">Contact</a>
+    <main id="main" class="ledger">
+      <section id="top" class="sheet hero">
+        <div class="row">
+          <div class="row-body">
+            <h1>I build trading systems and test them like experiments.</h1>
+            <p class="lead">
+              I’m Saul Dugan, based in Seattle. I’m a manager of Aurum Equity Management, a
+              proprietary trading company whose software makes markets in 15-minute crypto binary
+              options. My part is the research behind it: working out what a fair price is, and why
+              each trade made or lost money.
+            </p>
           </div>
         </div>
 
-        <aside class="focus-panel" aria-label="Portfolio focus areas">
-          <div class="focus-grid">
-            <div class="focus-callout">
-              <p class="eyebrow">Current focus</p>
-              <p>Research infrastructure for strategies, validation, and operational trading workflows.</p>
+        <div class="row">
+          <div class="row-body">
+            <figure class="market" data-market>
+              <div class="market-head">
+                <p class="market-title">One 15-minute market, simulated</p>
+                <p class="market-clock" data-market-clock aria-hidden="true">15:00 left</p>
+              </div>
+              <div
+                class="market-stage"
+                data-market-stage
+                role="img"
+                aria-label="Simulated chart of a 15-minute yes-or-no contract. A fair value line moves between 0 and 100 cents, with a bid quote just below it and an ask quote just above it. Dots mark fills. The contract settles at 0 or 100 cents."
+              ></div>
+              <ul class="market-key" aria-hidden="true">
+                <li><span class="key key-fair"></span>Fair value estimate</li>
+                <li><span class="key key-ask"></span>My price to sell</li>
+                <li><span class="key key-bid"></span>My price to buy</li>
+                <li><span class="key key-fill"></span>A trade against my quote</li>
+              </ul>
+              <figcaption>
+                <p>
+                  Each contract asks a yes-or-no question: will this coin finish the next 15 minutes
+                  above a set price? It trades between 0¢ and 100¢ until the clock runs out, then
+                  pays 100¢ or nothing. A market maker posts a price to buy and a price to sell on
+                  either side of fair value and keeps the gap when both trade.
+                </p>
+                <p>
+                  The hard part is the dots that land just as the price runs through a quote. That
+                  is adverse selection, and most of my research is about it.
+                </p>
+                <p class="market-foot">
+                  <button type="button" class="button" data-market-run>Run another market</button>
+                  <span class="fine" data-market-outcome>Simulated data, for illustration only.</span>
+                </p>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section id="work" class="sheet section">
+        <div class="row">
+          <div class="row-body">
+            <h2>Work in markets</h2>
+            <p class="section-intro">
+              Three things I’m working on now, then the projects that led here. Parameters and
+              results that would give away a live strategy are left out on purpose.
+            </p>
+          </div>
+        </div>
+
+        <article class="row entry">
+          <p class="row-note"><span class="status status-live">Live</span></p>
+          <div class="row-body">
+            <h3>Starwire: market making in binary options</h3>
+            <p class="entry-summary">
+              The trading system Aurum runs today. It posts buy and sell prices on 15-minute crypto
+              contracts and manages the risk of holding them to settlement.
+            </p>
+            <dl class="facts">
+              <div>
+                <dt>The question</dt>
+                <dd>
+                  What is a 15-minute yes-or-no contract worth right now, and how do I quote it
+                  without being picked off?
+                </dd>
+              </div>
+              <div>
+                <dt>What I built</dt>
+                <dd>
+                  Exchange connectivity, a fair-value model built on how these contracts actually
+                  settle (an average of the final 60 seconds of prices, not the last tick), risk
+                  controls that fail closed, and separate machines for live trading and research so
+                  an experiment can never touch real orders.
+                </dd>
+              </div>
+              <div>
+                <dt>What I found</dt>
+                <dd>
+                  Reviewing fills one at a time showed that the main cost is adverse selection:
+                  getting filled just before the price moves against me. That set the research
+                  agenda below. The system is now being rewritten in Rust.
+                </dd>
+              </div>
+            </dl>
+
+            <table class="log">
+              <caption>Research log</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Experiment</th>
+                  <th scope="col">Question</th>
+                  <th scope="col">Where it stands</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">EXP-001</th>
+                  <td>Can a model flag a bad fill before it happens?</td>
+                  <td>
+                    Trained a gradient-boosted model to score the risk of each quote. Its most
+                    confident predictions carried a measurable edge.
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">EXP-001b</th>
+                  <td>How fast does the system need to be?</td>
+                  <td>Measured how sensitive the strategy is to delay before spending on speed.</td>
+                </tr>
+                <tr>
+                  <th scope="row">EXP-002</th>
+                  <td>Where do the losses come from?</td>
+                  <td>
+                    A fill-by-fill autopsy. Adverse selection was the primary driver in every
+                    market traded.
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">EXP-003</th>
+                  <td>Does a second price feed add independent information?</td>
+                  <td>Scoped. Checking data coverage before building.</td>
+                </tr>
+                <tr>
+                  <th scope="row">EXP-004</th>
+                  <td>What happens to prices in the last moments before settlement?</td>
+                  <td>Specification drafted.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="row entry">
+          <p class="row-note"><span class="status status-open">In progress</span></p>
+          <div class="row-body">
+            <h3>A second exchange: Polymarket US</h3>
+            <p class="entry-summary">
+              Setting up Aurum’s trading entity, Winston Capital LLC, to trade a second venue
+              directly.
+            </p>
+            <dl class="facts">
+              <div>
+                <dt>The question</dt>
+                <dd>
+                  Does the same approach carry over to an exchange with different rules and
+                  contracts that last five minutes instead of fifteen?
+                </dd>
+              </div>
+              <div>
+                <dt>What I did</dt>
+                <dd>
+                  Took the company through the exchange’s institutional onboarding, then connected
+                  over FIX, the messaging standard professional trading firms use, from a server on
+                  a private link to the exchange.
+                </dd>
+              </div>
+              <div>
+                <dt>Where it stands</dt>
+                <dd>
+                  Access is in place. I’m working through the market-making math for five-minute
+                  bitcoin contracts.
+                </dd>
+              </div>
+            </dl>
+          </div>
+        </article>
+
+        <article class="row entry">
+          <p class="row-note"><span class="status status-open">In research</span></p>
+          <div class="row-body">
+            <h3>Testing index-futures strategies honestly</h3>
+            <p class="entry-summary">
+              A research pipeline for S&amp;P 500 and Nasdaq micro futures, built to reject ideas
+              quickly.
+            </p>
+            <dl class="facts">
+              <div>
+                <dt>The question</dt>
+                <dd>
+                  Which well-known timing effects in index futures still exist, and which only look
+                  good in a backtest?
+                </dd>
+              </div>
+              <div>
+                <dt>What I built</dt>
+                <dd>
+                  A four-stage filter: a written hypothesis naming who is on the other side of the
+                  trade, an offline simulation on one-minute data from 2019 to 2026, a platform
+                  backtest broken down by year, then walk-forward testing. Data through 2022 is for
+                  building. Everything after is held back for checking.
+                </dd>
+              </div>
+              <div>
+                <dt>What I found</dt>
+                <dd>
+                  Most ideas die, which is the point. Turn-of-month and options-expiration-week
+                  effects did not survive in this sample. A published intraday momentum pattern
+                  showed up reversed. And one bar of misalignment at a session open was enough to
+                  erase about half of a measured effect, so the pipeline now checks fill timing
+                  explicitly.
+                </dd>
+              </div>
+            </dl>
+          </div>
+        </article>
+
+        <div class="row entry">
+          <p class="row-note"><span class="status">Earlier</span></p>
+          <div class="row-body">
+            <h3>What led here</h3>
+            <table class="log log-earlier">
+              <thead>
+                <tr>
+                  <th scope="col">Project</th>
+                  <th scope="col">What it was</th>
+                  <th scope="col">Where it ended up</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Meteor</th>
+                  <td>
+                    Liquidity for temperature markets, quoting from a forecast blended out of
+                    airport observations and weather models.
+                  </td>
+                  <td>Ran live through its shakedown, on the same exchange core as the crypto system.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Alpha-Trade</th>
+                  <td>
+                    An evolutionary search in which language models proposed and mutated futures
+                    strategies, scored by backtest.
+                  </td>
+                  <td>
+                    Taught me that indicators computed across a whole dataset leak the future. Every
+                    pipeline since checks for it.
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">AlphaScope</th>
+                  <td>
+                    A research console in Palantir Foundry that records each strategy version, its
+                    assumptions, and every backtest run against it.
+                  </td>
+                  <td>Working app, pictured below.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Event Shield</th>
+                  <td>
+                    Rules that pause or block strategies around scheduled economic releases such as
+                    inflation and jobs data.
+                  </td>
+                  <td>Working interface, pictured below.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Strategy porting</th>
+                  <td>
+                    A workflow for moving strategies from TradingView to NinjaTrader and checking
+                    that both versions trade the same way.
+                  </td>
+                  <td>Still the last step of the futures pipeline.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Multi-account order server</th>
+                  <td>
+                    A cloud service that receives strategy signals and handles the order flow for
+                    multiple futures accounts.
+                  </td>
+                  <td>
+                    <a href="https://github.com/sdugan05/topstepx-multi-account-trading-system"
+                      >Source on GitHub</a
+                    >
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="plates">
+              <figure>
+                <img
+                  src="/images/alphascope.jpg"
+                  width="1400"
+                  height="905"
+                  loading="lazy"
+                  alt="AlphaScope screen showing one strategy version’s properties, validation status, and a table of its backtest runs."
+                />
+                <figcaption>AlphaScope: one strategy version and the backtests run against it.</figcaption>
+              </figure>
+              <figure>
+                <img
+                  src="/images/event-shield.jpg"
+                  width="1400"
+                  height="904"
+                  loading="lazy"
+                  alt="Event Shield screen listing trading strategies beside the event policies that pause them, with an assistant panel reviewing coverage."
+                />
+                <figcaption>Event Shield: strategies on the left, the event rules that pause them on the right.</figcaption>
+              </figure>
             </div>
-            <div class="mini-grid">
-              <div class="mini-card">
-                <p class="label">Quant Systems</p>
-                <p class="metric">Futures workflows, execution tooling, risk controls</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="method" class="sheet section">
+        <div class="row">
+          <div class="row-body">
+            <h2>How I run research</h2>
+            <div class="rules">
+              <div>
+                <h3>Start with who is paying</h3>
+                <p>
+                  Before any backtest, an idea has to name who is on the other side of the trade and
+                  why they would keep taking it.
+                </p>
               </div>
-              <div class="mini-card">
-                <p class="label">AI Infrastructure</p>
-                <p class="metric">Research agents, validation loops, structured workflows</p>
+              <div>
+                <h3>Split the data before looking</h3>
+                <p>
+                  One period to build on, a later one held back to check. An effect has to hold up
+                  year by year, and a pattern with no mechanism behind it gets thrown out.
+                </p>
               </div>
-              <div class="mini-card">
-                <p class="label">Systems Engineering</p>
-                <p class="metric">C, C++, C#, APIs, memory-aware software</p>
+              <div>
+                <h3>Paper first, fail closed</h3>
+                <p>
+                  Feeds, then paper trading, then risk controls, then hard gates, and only then a
+                  path to live orders. When something is uncertain, the default is not to trade.
+                </p>
               </div>
-              <div class="mini-card">
-                <p class="label">Product Workflows</p>
-                <p class="metric">Foundry apps, ontology modeling, operational tools</p>
+              <div>
+                <h3>Read the fills first</h3>
+                <p>
+                  A question about profit gets answered from fills and logs before any quoting
+                  logic changes. Code follows the evidence.
+                </p>
               </div>
             </div>
           </div>
-        </aside>
+        </div>
       </section>
 
-      <section id="projects" class="section">
-        <div class="container">
-          <div class="section-heading">
-            <p class="eyebrow">Featured projects</p>
-            <h2>Technical work across trading systems, research tooling, and low-level software.</h2>
-            <p>Selected case studies with screenshots, implementation notes, and links to public source where available.</p>
-          </div>
-          <div class="projects-grid">
-            <article class="card">
-              <figure class="project-shot"><img src="/images/aem-research-os-screenshot.png" alt="AlphaScope Research strategy version detail screen with backtest runs." loading="lazy" /></figure>
-              <h3><a href="/projects/aem-strategy-research-os/">AEM / Strategy Research OS</a></h3>
-              <p>A research operating system concept for organizing strategy ideas, experiment history, validation notes, and decision records.</p>
-              <ul class="tags"><li>Research workflow</li><li>AI-assisted analysis</li><li>Strategy validation</li></ul>
-              <a class="text-link" href="/projects/aem-strategy-research-os/">Read case study</a>
-            </article>
-            <article class="card">
-              <figure class="project-shot"><img src="/images/opsin-sim-screenshot.png" alt="Opsin Photoreception Lab raylib simulation of retinal isomerization and GPCR activation." loading="lazy" /></figure>
-              <h3><a href="/projects/opsin-photoreception-lab/">Opsin Photoreception Lab</a></h3>
-              <p>A source-driven raylib simulation of retinal isomerization, GPCR activation, and phototransduction mechanics.</p>
-              <ul class="tags"><li>Biology simulation</li><li>raylib</li><li>Systems visualization</li></ul>
-              <div class="link-row"><a class="text-link" href="/projects/opsin-photoreception-lab/">Read case study</a><a class="text-link" href="https://github.com/sdugan05/opsin" target="_blank" rel="noreferrer">GitHub</a></div>
-            </article>
-            <article class="card">
-              <figure class="project-shot"><img src="/images/interplatform-conversion-screenshot.png" alt="Pine Script to NinjaScript translator workspace with conversion records and compile metadata." loading="lazy" /></figure>
-              <h3><a href="/projects/pine-to-ninjatrader/">TradingView to NinjaTrader Strategy Porting</a></h3>
-              <p>Porting strategy logic from Pine Script into NinjaTrader/C# while preserving behavior and surfacing platform differences.</p>
-              <ul class="tags"><li>Pine Script</li><li>NinjaTrader</li><li>C#</li></ul>
-              <a class="text-link" href="/projects/pine-to-ninjatrader/">Read case study</a>
-            </article>
-            <article class="card">
-              <figure class="project-shot"><img src="/images/cloud-deployed-trading-infra-screenshot.png" alt="Terminal log showing parsed SignalR gateway trade payloads for a cloud trading webhook server." loading="lazy" /></figure>
-              <h3><a href="/projects/cloud-trading-webhook-server/">Cloud Trading Webhook Server</a></h3>
-              <p>A cloud-deployed webhook service for receiving trading signals, parsing gateway messages, and coordinating order-flow infrastructure.</p>
-              <ul class="tags"><li>Cloud deployment</li><li>Webhooks</li><li>Trading infrastructure</li></ul>
-              <div class="link-row"><a class="text-link" href="/projects/cloud-trading-webhook-server/">Read case study</a><a class="text-link" href="https://github.com/sdugan05/topstepx-multi-account-trading-system" target="_blank" rel="noreferrer">GitHub</a></div>
-            </article>
-            <article class="card">
-              <figure class="project-shot"><img src="/images/tensor-operations-screenshot.png" alt="Tensor operations visualization with matrix values and activation sliders." loading="lazy" /></figure>
-              <h3><a href="/projects/c-tensor-library/">C Tensor / Neural Network Library</a></h3>
-              <p>A low-level C project for tensor operations and neural network primitives with attention to memory and implementation mechanics.</p>
-              <ul class="tags"><li>C</li><li>Tensors</li><li>Neural networks</li></ul>
-              <div class="link-row"><a class="text-link" href="/projects/c-tensor-library/">Read case study</a><a class="text-link" href="https://github.com/sdugan05/cml" target="_blank" rel="noreferrer">GitHub</a></div>
-            </article>
-            <article class="card">
-              <figure class="project-shot"><img src="/images/event-shield-screenshot.png" alt="Event Shield risk policy interface with assistant analysis and linked event policies." loading="lazy" /></figure>
-              <h3><a href="/projects/macro-event-risk-filter/">Macro Event Risk Filter</a></h3>
-              <p>A risk-control concept for filtering trading activity around scheduled macro events and other high-volatility windows.</p>
-              <ul class="tags"><li>Macro events</li><li>Risk filter</li><li>Trading operations</li></ul>
-              <a class="text-link" href="/projects/macro-event-risk-filter/">Read case study</a>
-            </article>
+      <section id="beyond" class="sheet section">
+        <div class="row">
+          <div class="row-body">
+            <h2>Outside of markets</h2>
+            <div class="beyond">
+              <div class="beyond-list">
+                <div>
+                  <h3>Go-to-market engineering at Certiv</h3>
+                  <p>
+                    I work at Certiv, a Seattle startup building security for AI agents, on the
+                    systems behind its sales pipeline: lead generation, marketing operations, CRM
+                    workflows, and the measurement that shows what is working.
+                  </p>
+                </div>
+                <div>
+                  <h3>Opsin Photoreception Lab</h3>
+                  <p>
+                    My background is in chemistry. This is a simulation, written in C, of the first
+                    step of vision: light flips a retinal molecule and a signal cascade follows.
+                    <a href="https://github.com/sdugan05/opsin">Source on GitHub</a>
+                  </p>
+                </div>
+                <div>
+                  <h3>A tensor library in C</h3>
+                  <p>
+                    Tensors and neural-network building blocks written from scratch, to understand
+                    what the large libraries hide.
+                    <a href="https://github.com/sdugan05/cml">Source on GitHub</a>
+                  </p>
+                </div>
+              </div>
+              <figure class="beyond-plate">
+                <img
+                  src="/images/opsin.jpg"
+                  width="1400"
+                  height="905"
+                  loading="lazy"
+                  alt="Opsin Photoreception Lab: a cell membrane with a receptor protein, a retinal molecule model, and a light-spectrum slider."
+                />
+                <figcaption>Opsin Photoreception Lab.</figcaption>
+              </figure>
+            </div>
           </div>
         </div>
       </section>
 
-      <section class="section alt">
-        <div class="container">
-          <div class="section-heading">
-            <p class="eyebrow">Skills</p>
-            <h2>A practical stack for building and validating technical systems.</h2>
-          </div>
-          <div class="skills-grid">
-            <section class="card"><h3>Quant &amp; Trading Systems</h3><ul class="chip-list"><li>Futures</li><li>Backtesting</li><li>Risk controls</li><li>Pine Script</li><li>NinjaTrader</li><li>Strategy validation</li></ul></section>
-            <section class="card"><h3>Data &amp; AI</h3><ul class="chip-list"><li>Python</li><li>pandas</li><li>NumPy</li><li>Market data pipelines</li><li>AI-assisted research</li><li>Overfit analysis</li></ul></section>
-            <section class="card"><h3>Foundry / Product Systems</h3><ul class="chip-list"><li>Palantir Foundry</li><li>Ontology modeling</li><li>Workshop apps</li><li>Operational workflows</li></ul></section>
-            <section class="card"><h3>Systems Programming</h3><ul class="chip-list"><li>C</li><li>C++</li><li>C#</li><li>APIs</li><li>Webhooks</li><li>Memory management</li><li>Automation agents</li></ul></section>
-            <section class="card"><h3>Frontend / Web</h3><ul class="chip-list"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>GitHub</li><li>Cloudflare Pages</li></ul></section>
+      <section id="about" class="sheet section">
+        <div class="row">
+          <div class="row-body">
+            <h2>About</h2>
+            <div class="about">
+              <div class="about-copy">
+                <p>
+                  I came to markets by building for them. First it was futures strategies, then the
+                  tools to test them honestly, then a company to trade them. Along the way I learned
+                  that the interesting part is rarely the idea. It is finding out whether the idea
+                  is true.
+                </p>
+                <p>
+                  Next I want to study finance formally, to put training underneath what I’ve
+                  learned by doing.
+                </p>
+              </div>
+              <dl class="card-facts">
+                <div><dt>Based in</dt><dd>Seattle, Washington</dd></div>
+                <div>
+                  <dt>Company</dt>
+                  <dd>Aurum Equity Management, trading through Winston Capital LLC</dd>
+                </div>
+                <div><dt>Work</dt><dd>Go-to-market engineering, Certiv</dd></div>
+                <div>
+                  <dt>Markets</dt>
+                  <dd>Short-dated crypto binary options, micro equity-index futures</dd>
+                </div>
+              </dl>
+            </div>
           </div>
         </div>
       </section>
 
-      <section class="section">
-        <div class="container">
-          <div class="section-heading">
-            <p class="eyebrow">About</p>
-            <h2>Builder at the intersection of markets, systems, and automation.</h2>
+      <section id="contact" class="sheet section contact">
+        <div class="row">
+          <div class="row-body">
+            <h2>Contact</h2>
+            <p class="contact-email"><a href="mailto:sauldugan@gmail.com">sauldugan@gmail.com</a></p>
+            <ul class="contact-links">
+              <li><a href="https://github.com/sdugan05">GitHub</a></li>
+              <li><a href="https://www.linkedin.com/in/saul-dugan/">LinkedIn</a></li>
+            </ul>
           </div>
-          <p class="about-copy">
-            I’m a technical builder interested in the intersection of financial markets, software systems, AI-assisted research, and practical automation. My work focuses on turning messy real-world workflows into structured systems: ingesting data, defining models, validating decisions, and building tools that can actually be used.
-          </p>
-        </div>
-      </section>
-
-      <section id="contact" class="section">
-        <div class="container contact-panel">
-          <div class="section-heading">
-            <p class="eyebrow">Contact</p>
-            <h2>Links and resume</h2>
-            <p>Email, GitHub, LinkedIn, and resume links.</p>
-          </div>
-          <dl class="contact-list">
-            <div><dt>Email</dt><dd><a href="mailto:sauldugan@gmail.com">sauldugan@gmail.com</a></dd></div>
-            <div><dt>GitHub</dt><dd><a href="https://github.com/sdugan05" target="_blank" rel="noreferrer">github.com/sdugan05</a></dd></div>
-            <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/saul-dugan/" target="_blank" rel="noreferrer">linkedin.com/in/saul-dugan</a></dd></div>
-            <div><dt>Resume</dt><dd><a href="/resume/">View profile</a></dd></div>
-          </dl>
         </div>
       </section>
     </main>
 
-    <footer class="site-footer">
-      <div class="container footer-inner">
-        <p>&copy; 2026 Saul Dugan.</p>
-        <p>Plain HTML/CSS/JS portfolio. Built for Cloudflare Pages.</p>
+    <footer class="sheet footer">
+      <div class="row">
+        <div class="row-body">
+          <p>© 2026 Saul Dugan. Nothing on this site is investment advice.</p>
+        </div>
       </div>
     </footer>
-    <script src="/script.js?v=modern-20260605"></script>
+
+    <script src="/market.js?v=ledger-20261130"></script>
   </body>
 </html>
