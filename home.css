@@ -1,0 +1,748 @@
+/* sauldugan.com homepage
+   The older project, resume and policy pages still use styles.css.
+   A ledger sheet: pale ruled paper, a red double margin rule, Clarendon headings.
+   Plain CSS, no build step. */
+
+@font-face {
+  font-family: "Besley";
+  src: url("/fonts/besley-latin-wght-normal.woff2") format("woff2");
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Libre Franklin";
+  src: url("/fonts/libre-franklin-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+
+  --paper: #f2f5ee;
+  --sheet: #fbfcf8;
+  --ink: #10241c;
+  --ink-soft: #465a50;
+  --green: #17694a;
+  --red: #bf2f3a;
+  --gold: #c9981a;
+  --rule: #c5d2c6;
+
+  --display: "Besley", "Clarendon", "Rockwell", Georgia, serif;
+  --text: "Libre Franklin", "Franklin Gothic Medium", "Helvetica Neue", Arial, sans-serif;
+
+  --margin: 8rem;
+  --gutter: 2.5rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--text);
+  font-size: 1.0625rem;
+  line-height: 1.62;
+  font-variant-numeric: tabular-nums;
+}
+
+h1,
+h2,
+h3,
+p,
+dl,
+dd,
+ul,
+figure {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--green);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.skip-link {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 10;
+  padding: 0.6rem 0.9rem;
+  background: var(--ink);
+  color: var(--paper);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+/* ---------- Page frame ---------- */
+
+.sheet {
+  width: 100%;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: var(--margin) minmax(0, 1fr);
+}
+
+/* The double red rule is the left edge of every content cell, so it runs
+   unbroken down the page the way a ledger margin does. */
+.row-body {
+  grid-column: 2;
+  min-width: 0;
+  padding: 1.25rem 0 1.25rem var(--gutter);
+  border-left: 3px double var(--red);
+}
+
+.row-note {
+  grid-column: 1;
+  padding: 1.25rem 1.25rem 0 0;
+  text-align: right;
+}
+
+/* ---------- Masthead ---------- */
+
+.masthead {
+  border-bottom: 1px solid var(--rule);
+}
+
+.masthead-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  padding-block: 1.1rem;
+}
+
+.wordmark {
+  font-family: var(--display);
+  font-size: 1.2rem;
+  font-weight: 650;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.masthead nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.6rem;
+}
+
+.masthead nav a {
+  color: var(--ink);
+  font-size: 0.97rem;
+  font-weight: 500;
+  text-decoration: none;
+  padding-block: 0.25rem;
+}
+
+.masthead nav a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+}
+
+/* ---------- Hero ---------- */
+
+.hero .row:first-child .row-body {
+  padding-top: clamp(3rem, 8vw, 6rem);
+}
+
+.hero .row:last-child .row-body {
+  padding-bottom: clamp(3rem, 7vw, 5.5rem);
+}
+
+h1 {
+  max-width: 17ch;
+  font-family: var(--display);
+  font-size: clamp(2.4rem, 6.4vw, 4.75rem);
+  font-weight: 620;
+  line-height: 1.03;
+  letter-spacing: -0.018em;
+}
+
+.lead {
+  max-width: 60ch;
+  margin-top: 1.75rem;
+  font-size: clamp(1.1rem, 1.6vw, 1.3rem);
+  line-height: 1.55;
+}
+
+/* ---------- Simulated market ---------- */
+
+.market {
+  background: var(--sheet);
+  border: 1px solid var(--rule);
+  padding: 1.25rem 1.5rem 1.5rem;
+}
+
+.market-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.market-title {
+  font-weight: 650;
+}
+
+.market-clock {
+  font-weight: 600;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.market-stage {
+  margin-top: 0.75rem;
+  min-height: 15rem;
+}
+
+.market-stage svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.market-stage text {
+  font-family: var(--text);
+  font-size: 12.5px;
+  fill: var(--ink-soft);
+}
+
+.market-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.75rem;
+  margin-top: 0.9rem;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+.key {
+  display: inline-block;
+  width: 1.5rem;
+  margin-right: 0.5rem;
+  vertical-align: middle;
+  border-top: 2px solid currentColor;
+}
+
+.key-fair {
+  border-top: 3px solid var(--gold);
+}
+
+.key-ask {
+  border-top-color: var(--red);
+}
+
+.key-bid {
+  border-top-color: var(--green);
+}
+
+.key-fill {
+  width: 0.6rem;
+  height: 0.6rem;
+  border: 0;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+.market figcaption {
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+}
+
+.market figcaption p {
+  max-width: 70ch;
+}
+
+.market figcaption p + p {
+  margin-top: 0.8rem;
+}
+
+.market-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+}
+
+.market figcaption .market-foot {
+  margin-top: 1.25rem;
+}
+
+.fine {
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+.button {
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--ink);
+  background: transparent;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  padding: 0.5rem 1.15rem;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* ---------- Sections ---------- */
+
+.section {
+  border-top: 1px solid var(--rule);
+  scroll-margin-top: 1rem;
+}
+
+.section > .row:first-child .row-body {
+  padding-top: clamp(3rem, 7vw, 5rem);
+}
+
+.section > .row:last-child .row-body {
+  padding-bottom: clamp(3rem, 7vw, 5rem);
+}
+
+h2 {
+  font-family: var(--display);
+  font-size: clamp(1.75rem, 3.4vw, 2.6rem);
+  font-weight: 620;
+  line-height: 1.1;
+  letter-spacing: -0.012em;
+}
+
+.section-intro {
+  max-width: 62ch;
+  margin-top: 1rem;
+  color: var(--ink-soft);
+}
+
+/* ---------- Work entries ---------- */
+
+.entry .row-body {
+  padding-top: 2.75rem;
+}
+
+.entry .row-note {
+  padding-top: 3.05rem;
+}
+
+.status {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.status-open {
+  color: var(--ink);
+}
+
+.status-live {
+  color: var(--green);
+}
+
+.status-live::before {
+  content: "";
+  display: inline-block;
+  width: 0.55rem;
+  height: 0.55rem;
+  margin-right: 0.45rem;
+  border-radius: 50%;
+  background: var(--green);
+}
+
+.entry h3 {
+  font-family: var(--display);
+  font-size: clamp(1.35rem, 2.2vw, 1.7rem);
+  font-weight: 620;
+  line-height: 1.2;
+}
+
+.entry-summary {
+  max-width: 62ch;
+  margin-top: 0.6rem;
+  font-size: 1.13rem;
+}
+
+.facts {
+  max-width: 54rem;
+  margin-top: 1.5rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.facts > div {
+  display: grid;
+  grid-template-columns: 9.5rem minmax(0, 1fr);
+  gap: 0.25rem 1.5rem;
+  padding-block: 0.9rem;
+  border-top: 1px solid var(--rule);
+}
+
+.facts dt {
+  font-weight: 650;
+}
+
+.log {
+  width: 100%;
+  max-width: 54rem;
+  margin-top: 2.25rem;
+  border-collapse: collapse;
+  font-size: 0.98rem;
+}
+
+.log caption {
+  padding-bottom: 0.6rem;
+  text-align: left;
+  font-weight: 650;
+  font-size: 1.0625rem;
+}
+
+.log th,
+.log td {
+  padding: 0.8rem 1.5rem 0.8rem 0;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--rule);
+}
+
+.log th:last-child,
+.log td:last-child {
+  padding-right: 0;
+}
+
+.log thead th {
+  padding-block: 0.45rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  border-bottom: 1.5px solid var(--ink);
+}
+
+.log tbody th {
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.log td:nth-child(2) {
+  width: 36%;
+}
+
+.log-earlier {
+  margin-top: 1.25rem;
+}
+
+.log-earlier tbody th {
+  white-space: normal;
+  width: 20%;
+}
+
+.log-earlier td:nth-child(2) {
+  width: 44%;
+}
+
+.plates {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  max-width: 54rem;
+  margin-top: 2.25rem;
+}
+
+.plates img,
+.beyond-plate img {
+  border: 1px solid var(--rule);
+}
+
+figcaption {
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+.plates figcaption,
+.beyond-plate figcaption {
+  margin-top: 0.55rem;
+}
+
+.market figcaption {
+  font-size: 1rem;
+  color: var(--ink);
+}
+
+/* ---------- Method ---------- */
+
+.rules {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.25rem 3.5rem;
+  max-width: 54rem;
+  margin-top: 2.25rem;
+}
+
+.rules h3,
+.beyond-list h3 {
+  font-family: var(--display);
+  font-size: 1.22rem;
+  font-weight: 620;
+  line-height: 1.25;
+}
+
+.rules p,
+.beyond-list p {
+  margin-top: 0.45rem;
+}
+
+/* ---------- Outside of markets ---------- */
+
+.beyond {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 3rem;
+  align-items: start;
+  margin-top: 2.25rem;
+}
+
+.beyond-list {
+  display: grid;
+  gap: 1.9rem;
+}
+
+/* ---------- About ---------- */
+
+.about {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 3rem;
+  align-items: start;
+  margin-top: 2rem;
+}
+
+.about-copy p {
+  max-width: 56ch;
+  font-size: 1.13rem;
+}
+
+.about-copy p + p {
+  margin-top: 1rem;
+}
+
+.card-facts {
+  border-bottom: 1px solid var(--rule);
+}
+
+.card-facts > div {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  gap: 1rem;
+  padding-block: 0.7rem;
+  border-top: 1px solid var(--rule);
+}
+
+.card-facts dt {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  padding-top: 0.1rem;
+}
+
+/* Marks a fact still to be supplied. Nothing with this class should ship. */
+.todo {
+  padding: 0.1rem 0.45rem;
+  background: #fff3c9;
+  outline: 2px dashed var(--gold);
+  outline-offset: 2px;
+}
+
+/* ---------- Contact and footer ---------- */
+
+.contact-email {
+  margin-top: 1.5rem;
+  font-family: var(--display);
+  font-size: clamp(1.4rem, 4.2vw, 2.4rem);
+  font-weight: 560;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.contact-email a {
+  color: var(--ink);
+  text-decoration-color: var(--gold);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.2em;
+}
+
+.contact-email a:hover {
+  color: var(--green);
+}
+
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.75rem;
+  margin-top: 1.25rem;
+  font-weight: 600;
+}
+
+.footer {
+  border-top: 1px solid var(--rule);
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+.footer .row-body {
+  padding-block: 1.5rem 2.5rem;
+}
+
+/* ---------- Narrow screens ---------- */
+
+@media (max-width: 860px) {
+  :root {
+    --gutter: 1.1rem;
+  }
+
+  .row {
+    display: block;
+    border-left: 3px double var(--red);
+    padding-left: var(--gutter);
+  }
+
+  .row-body {
+    border-left: 0;
+    padding-left: 0;
+  }
+
+  .row-note,
+  .entry .row-note {
+    padding: 2.5rem 0 0;
+    text-align: left;
+  }
+
+  .entry .row-note + .row-body {
+    padding-top: 0.35rem;
+  }
+
+  .beyond,
+  .about {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+}
+
+@media (max-width: 680px) {
+  .sheet {
+    padding-inline: 1rem;
+  }
+
+  .market {
+    padding: 1rem 1rem 1.25rem;
+  }
+
+  .facts > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rules,
+  .plates {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Tables become stacked entries: the row header leads, cells follow. */
+  .log,
+  .log tbody,
+  .log tr,
+  .log th,
+  .log td {
+    display: block;
+    width: auto;
+  }
+
+  .log caption {
+    display: block;
+  }
+
+  .log thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .log tbody tr {
+    padding-block: 0.85rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .log tbody th,
+  .log tbody td,
+  .log-earlier tbody th,
+  .log td:nth-child(2),
+  .log-earlier td:nth-child(2) {
+    width: auto;
+    padding: 0;
+    border: 0;
+  }
+
+  .log tbody td:last-child {
+    margin-top: 0.3rem;
+    color: var(--ink-soft);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

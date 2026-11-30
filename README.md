@@ -15,7 +15,12 @@ A plain static personal portfolio site for Saul Dugan, built with HTML, CSS, and
 
 ```text
 /
-├── index.html
+├── index.html        homepage
+├── home.css          homepage styles
+├── market.js         homepage chart (simulated market)
+├── favicon.svg
+├── fonts/            self-hosted Besley and Libre Franklin (SIL OFL)
+├── hermes/           Hermes OAuth policy pages
 ├── resume/
 │   └── index.html
 ├── 404.html
@@ -66,7 +71,8 @@ This branch intentionally does not include Astro, Tailwind, package dependencies
 ## Editing Notes
 
 - Edit page content directly in the `.html` files.
-- Edit visual styles in `styles.css`.
+- The homepage uses `home.css` and `market.js`. Every other page still uses `styles.css` and `script.js`, so leave those in place until those pages are restyled.
+- Edit homepage styles in `home.css` and the styles for the older pages in `styles.css`.
 - Edit the mobile menu behavior in `script.js`.
 - Store project screenshots in `images/` and reference them from the project pages.
-- Bump the `styles.css` query-string version in the HTML files after major style changes so browsers fetch fresh CSS.
+- Bump the stylesheet and script query-string versions in the HTML files after major changes so browsers fetch fresh copies.
